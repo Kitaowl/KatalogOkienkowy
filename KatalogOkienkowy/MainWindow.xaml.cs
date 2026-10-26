@@ -31,8 +31,13 @@ namespace KatalogOkienkowy
             };
 
             EtykietaLiczbaProduktow.Text = $"Liczba produktów: {produkty.Count}";
+            EtykietaLiczbaWartosci.Text = $"Wartość magazynu: {Produkt.ObliczWartoscMagazynu(produkty):f2}";
 
-            EtykietaLiczbaWartosci.Text = $"Wartość magazynu: {Produkt.ObliczWartoscMagazynu(produkty)}";
+            TextBlock dopisek = new TextBlock();
+            dopisek.Text = "To zostało dodane bezpośrednio w kodzie C#";
+            dopisek.FontSize = 14;
+            //stackpanel musi miec x:Name żeby to zadziałało
+            GlownyStackPanel.Children.Add(dopisek);
         }
     }
 }
