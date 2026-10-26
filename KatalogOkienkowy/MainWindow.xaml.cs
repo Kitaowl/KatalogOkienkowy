@@ -31,6 +31,8 @@ namespace KatalogOkienkowy
             };
 
             EtykietaLiczbaProduktow.Text = $"Liczba produktów: {produkty.Count}";
+
+            EtykietaLiczbaWartosci.Text = $"Wartość magazynu: {Produkt.ObliczWartoscMagazynu(produkty)}";
         }
     }
 }
