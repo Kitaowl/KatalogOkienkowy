@@ -30,8 +30,9 @@ namespace KatalogOkienkowy
                 new Produkt("Dysk SSD Samsung 970 EVO Plus 1TB", 600.00, "Dyski SSD", 15)
             };
 
-            EtykietaLiczbaProduktow.Text = $"Liczba produktów: {produkty.Count}";
-            EtykietaLiczbaWartosci.Text = $"Wartość magazynu: {Produkt.ObliczWartoscMagazynu(produkty):f2}";
+            //EtykietaLiczbaProduktow.Text = $"Liczba produktów: {produkty.Count}";
+            EtykietaLiczbaProduktow.Text =  produkty.Count.ToString();
+            EtykietaWartosci.Text = $"Wartość magazynu: {Produkt.ObliczWartoscMagazynu(produkty):f2}";
 
             TextBlock dopisek = new TextBlock();
             dopisek.Text = "To zostało dodane bezpośrednio w kodzie C#";
