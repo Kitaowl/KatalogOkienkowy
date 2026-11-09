@@ -6,7 +6,35 @@
         xmlns:local="clr-namespace:KatalogOkienkowy"
         mc:Ignorable="d"
         Title="Katalog Okienkowy" Height="600" Width="800" HorizontalAlignment="Center">
-    <StackPanel Margin="20" x:Name="GlownyStackPanel">
+    
+    <!-- nowy layout w oparciu o grid -->
+    <Grid Margin="10">
+        <!-- kolumny - lewa na całą szerokość, prawa tyle nie musi -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <!-- tekst ze starego layoutu -->
+        <TextBlock Grid.Row="0" Grid.Column="0"
+            Text="Katalog produktów"
+            FontSize="24"
+            FontWeight="Bold" />
+        <!-- nowy guzik -->
+        <Button Grid.Row="0" Grid.Column="1"
+                Content="Odśwież" Width="100" />
+        <!-- lista produktów - placeholder -->
+        <TextBlock Grid.Row="1" Grid.Column="0"
+                   Grid.ColumnSpan="2"
+                   Text="Tu pojawi się lista produktów" FontSize="18" Margin="0,10,0,0" />
+        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                    Orientation="Horizontal" HorizontalAlignment="Right"
+                    Margin="0,10,0,0">
+            <Button Content="Dodaj" Width="100" Margin="0,0,10,0"
+            <Button Content="Dodaj" Width="100" Margin="0,0,10,0"
+        </StackPanel>
+    </Grid>
+    
+    <!--<StackPanel Margin="20" x:Name="GlownyStackPanel">
         <TextBlock Text="Katalog produktów"
             FontSize="24"
             FontWeight="Bold" />
@@ -26,7 +54,7 @@
             <TextBlock x:Name="EtykietaWartosci"
                 Text="0"
                 FontSize="14"/>
-        </StackPanel>
+        </StackPanel>-->
 
         <!--<TextBlock x:Name="EtykietaLiczbaWartosci" 
             Text="Wartość magazynu: "
@@ -34,7 +62,7 @@
             Margin="0,5,0,10" />-->
 
             <!-- guzik może mieć w środku tekst ale może i obrazek -->
-        <Button HorizontalAlignment="Center" Padding="5" Margin="0,5,0,10">
+        <!--<Button HorizontalAlignment="Center" Padding="5" Margin="0,5,0,10">
             <StackPanel Orientation="Horizontal">
                 <Image Source="pack://application:,,,/Images/plus.png" Width="16" Height="16" Margin="0,0,5,0" />
                 <TextBlock Text="Dodaj produkt"
@@ -57,5 +85,5 @@
             <Button Grid.Row="1" Grid.Column="0" Content="Przycisk 3" Margin="5"/>
             <Button Grid.Row="1" Grid.Column="1" Content="Przycisk 4" Margin="5"/>
         </Grid>
-    </StackPanel>
+    </StackPanel>-->
 </Window>
