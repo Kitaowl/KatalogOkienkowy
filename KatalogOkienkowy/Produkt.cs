@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 
-namespace KatalogOkienkowy
+namespace KatalogOkienkowy3K
 {
     internal class Produkt
     {
@@ -13,7 +12,7 @@ namespace KatalogOkienkowy
             get { return _nazwa; }
             set
             {
-                if (value == String.Empty)
+                if (value == String.Empty || value == null)
                 {
                     _nazwa = "Brak nazwy";
                     throw new ArgumentException("Nazwa nie może być pusta.");
@@ -24,7 +23,6 @@ namespace KatalogOkienkowy
                 }
             }
         }
-
         private double _cena;
         public double Cena
         {
@@ -42,14 +40,14 @@ namespace KatalogOkienkowy
                 }
             }
         }
-
         public int MinimalnyStan { get; set; }
-        public string Kategoria;
-        public int Ilosc;
+
+        public string Kategoria { get; set; }
+        public int Ilosc { get; private set; }
 
         public double WartoscMagazynu
         {
-            get { return _cena * Ilosc; }
+            get { return Cena * Ilosc; }
         }
 
         public Produkt(string nazwa, double cena, string kategoria, int ilosc)
@@ -60,39 +58,41 @@ namespace KatalogOkienkowy
             Ilosc = ilosc;
             MinimalnyStan = 1;
         }
-
+        public Produkt(string nazwa)
+        {
+            Nazwa = nazwa;
+            Cena = 0;
+            Kategoria = "Brak kategorii";
+            Ilosc = 0;
+            MinimalnyStan = 1;
+        }
         public void WypiszProdukt()
         {
-            Console.WriteLine($"Nazwa: {Nazwa,-25}| Cena: {Cena,10:f2} zł | " +
-            $"Kategoria: {Kategoria} | Ilość: {Ilosc,5} | Wartość magazynu: {WartoscMagazynu,10:f2} zł");
+            Console.WriteLine($"Nazwa: {Nazwa,-15}| Cena: {Cena,10:f2} zł | " +
+                $"Kategoria: {Kategoria} | Ilość: {Ilosc,5} | Wartość magazynu: {WartoscMagazynu,10:f2} zł");
         }
-
-        public string InformacjeOProdukcie()
+        public override string ToString()
         {
             return $"Nazwa: {Nazwa,-15}| Cena: {Cena,10:f2} zł | " +
                 $"Kategoria: {Kategoria} | Ilość: {Ilosc,5} | Wartość magazynu: {WartoscMagazynu,10:f2} zł";
         }
-
         public static double ObliczWartoscMagazynu(Produkt[] produkty)
         {
-            double suma = 0;
+            double suma = 0; // pusty licznik na sume
             foreach (Produkt produkt in produkty)
             {
                 suma += produkt.WartoscMagazynu;
             }
             return suma;
         }
-
         public static double ObliczWartoscMagazynu(List<Produkt> produkty)
         {
             return produkty.Sum(p => p.WartoscMagazynu);
         }
-
         public bool CzyMoznaZamowic()
         {
             return Ilosc > MinimalnyStan;
         }
-
         public void Sprzedaj()
         {
             if (CzyMoznaZamowic())
@@ -105,7 +105,6 @@ namespace KatalogOkienkowy
                 Console.WriteLine($"Nie można sprzedać produktu: {Nazwa}. Brak na stanie.");
             }
         }
-
         public static Produkt ZnajdzPoNazwie(Produkt[] produkty, string nazwa)
         {
             foreach (var produkt in produkty)
@@ -117,7 +116,6 @@ namespace KatalogOkienkowy
             }
             return null;
         }
-
         public static Produkt ZnajdzPoNazwie(List<Produkt> produkty, string nazwa)
         {
             return produkty.FirstOrDefault(p => p.Nazwa.Contains(nazwa, StringComparison.OrdinalIgnoreCase));
