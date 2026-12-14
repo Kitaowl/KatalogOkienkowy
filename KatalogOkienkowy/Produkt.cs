@@ -22,7 +22,7 @@ namespace KatalogOkienkowy3K
                     _nazwa = value;
                 }
             }
-        
+        }
         private double _cena;
         public double Cena
         {
